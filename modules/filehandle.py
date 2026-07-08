@@ -36,9 +36,8 @@ class FileHandler:
         The class responsible for creating objects from dictionaries.
     """
 
-    def __init__(self, filePath, attributes, model):
+    def __init__(self, filePath, model):
         self.fileName = filePath
-        self.attributes = attributes
         self.model = model
 
         # Stores all loaded objects in memory.
