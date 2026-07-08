@@ -145,3 +145,4 @@ class FileHandler:
             return {
                 "success": False,
                 "error": str(error)
+            }
