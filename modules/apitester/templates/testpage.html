@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJKdv3pXqDDLvLVX586jrvy3ToJdWcNV7EXKtjfnz7OA&s=10">
+    <title>API Tester</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Inter', -apple-system, Arial, sans-serif;
+            padding: 40px 20px;
+            background: #0b0d10;
+            color: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 700px;
+            width: 100%;
+            margin: auto;
+            background: #14181e;
+            padding: 2.5rem 2.2rem;
+            border: 1px solid #2a303a;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.02);
+            transition: all 0.2s;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #262c34;
+            padding-bottom: 1.2rem;
+            background: linear-gradient(145deg, #f0f4fa, #b7c9e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo {
+            width: 30px;
+            height: 30px;
+        }
+
+        .field-group {
+            margin-bottom: 1.6rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            color: #b0c2d6;
+            margin-bottom: 8px;
+        }
+
+        label i {
+            margin-right: 8px;
+            color: #5f9eff;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0e1218;
+            border: 1px solid #2a313b;
+            border-radius: 16px;
+            color: #eef2f6;
+            font-size: 0.95rem;
+            font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+            transition: all 0.15s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #5f9eff;
+            background: #0b1017;
+            box-shadow: 0 0 0 3px rgba(95, 158, 255, 0.12), inset 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .button-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin: 0.5rem 0 1.8rem 0;
+        }
+
+        button {
+            background: #2d3846;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #f0f4fa;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #3f4a5a;
+            box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.3px;
+        }
+
+        button i {
+            font-size: 1.1rem;
+            color: #8bb3ff;
+        }
+
+        button:hover {
+            background: #3e4b5e;
+            border-color: #5f9eff;
+            transform: scale(1.01);
+            box-shadow: 0 12px 22px -8px #0a121f;
+        }
+
+        button:active {
+            transform: scale(0.97);
+            background: #25303e;
+        }
+
+        .response-section {
+            margin-top: 1.5rem;
+            border-top: 1px solid #262c34;
+            padding-top: 1.5rem;
+        }
+
+        .response-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .response-header h3 {
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #889bb0;
+        }
+
+        .response-header .badge {
+            background: #1e2630;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #8d9db0;
+            border: 1px solid #2e3640;
+        }
+
+        pre {
+            background: #0b0f15;
+            border: 1px solid #262c34;
+            border-radius: 18px;
+            padding: 1.6rem 1.8rem;
+            color: #d6e2f0;
+            font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.5);
+            min-height: 70px;
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+        /* scroll */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #14171c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f4a5a;
+            border-radius: 12px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5f6f84;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            h2 {
+                font-size: 1.6rem;
+            }
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+            .button-wrap {
+                justify-content: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2> <img class="logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJKdv3pXqDDLvLVX586jrvy3ToJdWcNV7EXKtjfnz7OA&s=10" alt=" "> API Tester</h2>
+
+        <div class="field-group">
+            <label><i>🔗</i>API URL</label>
+            <input id="apiUrl" value="http://127.0.0.1:5000/api/signup" placeholder="https://api.example.com/endpoint">
+        </div>
+
+        <div class="field-group">
+            <label><i>📦</i> JSON Data</label>
+            <textarea id="jsonData" placeholder='{ "email": "user@example.com", "password": "secret" }'></textarea>
+        </div>
+
+        <div class="button-wrap">
+            <button onclick="sendRequest()">
+                POST
+            </button>
+        </div>
+
+        <div class="response-section">
+            <div class="response-header">
+                <h3>Response</h3>
+                <span class="badge" id="statusBadge">● ready</span>
+            </div>
+            <pre id="response">Waiting...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function sendRequest() {
+            let url = document.getElementById("apiUrl").value;
+            let data = document.getElementById("jsonData").value;
+
+            try {
+                let response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: data
+                });
+
+                let result = await response.json();
+
+                document.getElementById("response").textContent = JSON.stringify(result, null, 4);
+            } catch (error) {
+                document.getElementById("response").textContent = error;
+            }
+        }
+
+        (function updateStatus() {
+            const badge = document.getElementById('statusBadge');
+            const originalSend = sendRequest;
+
+            window.sendRequest = async function() {
+                badge.textContent = '⏳ sending…';
+                badge.style.color = '#fbbf24';
+                try {
+                    await originalSend.call(this);
+                    badge.textContent = '● done';
+                    badge.style.color = '#4ade80';
+                } catch (e) {
+                    badge.textContent = '● error';
+                    badge.style.color = '#f87171';
+                }
+            };
+        })();
+    </script>
+
+</body>
+</html>
